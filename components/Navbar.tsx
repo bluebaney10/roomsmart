@@ -3,24 +3,23 @@ import Button from "./ui/Button";
 import { useOutletContext } from "react-router";
 
 const Navbar = () => {
-  const isSignedIn = false;
-  const userName = "Blue";
-  // const { isSignedIn, userName, signIn, signOut } = useOutletContext<AuthContext>();
+  const { isSignedIn, userName, signIn, signOut } =
+    useOutletContext<AuthContext>();
 
   const handleAuthClick = async () => {
-    // if (isSignedIn) {
-    //   try {
-    //     await signOut();
-    //   } catch (e) {
-    //     console.error(`Puter sign out failed: ${e}`);
-    //   }
-    //   return;
-    // }
-    // try {
-    //   await signIn();
-    // } catch (e) {
-    //   console.error(`Puter sign in failed: ${e}`);
-    // }
+    if (isSignedIn) {
+      try {
+        await signOut();
+      } catch (e) {
+        console.error(`Puter sign out failed: ${e}`);
+      }
+      return;
+    }
+    try {
+      await signIn();
+    } catch (e) {
+      console.error(`Puter sign in failed: ${e}`);
+    }
   };
 
   return (
