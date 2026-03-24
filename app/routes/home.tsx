@@ -5,6 +5,7 @@ import Button from "../../components/ui/Button";
 //import Upload from "../../components/Upload";
 import { useNavigate } from "react-router";
 import { useEffect, useRef, useState } from "react";
+import Upload from "components/Upload";
 //import { createProject, getProjects } from "../../lib/puter.action";
 
 export function meta({}: Route.MetaArgs) {
@@ -19,46 +20,51 @@ export default function Home() {
   const [projects, setProjects] = useState<DesignItem[]>([]);
   const isCreatingProjectRef = useRef(false);
 
-  // const handleUploadComplete = async (base64Image: string) => {
-  //   try {
-  //     if (isCreatingProjectRef.current) return false;
-  //     isCreatingProjectRef.current = true;
-  //     const newId = Date.now().toString();
-  //     const name = `Residence ${newId}`;
+  const handleUploadComplete = async (base64Image: string) => {
+    const newId = Date.now().toString();
+    navigate(`/visualizer/${newId}`);
 
-  //     const newItem = {
-  //       id: newId,
-  //       name,
-  //       sourceImage: base64Image,
-  //       renderedImage: undefined,
-  //       timestamp: Date.now(),
-  //     };
+    return true;
 
-  //     const saved = await createProject({
-  //       item: newItem,
-  //       visibility: "private",
-  //     });
+    // try {
+    //   if (isCreatingProjectRef.current) return false;
+    //   isCreatingProjectRef.current = true;
+    //   const newId = Date.now().toString();
+    //   const name = `Residence ${newId}`;
 
-  //     if (!saved) {
-  //       console.error("Failed to create project");
-  //       return false;
-  //     }
+    //   const newItem = {
+    //     id: newId,
+    //     name,
+    //     sourceImage: base64Image,
+    //     renderedImage: undefined,
+    //     timestamp: Date.now(),
+    //   };
 
-  //     setProjects((prev) => [saved, ...prev]);
+    //   const saved = await createProject({
+    //     item: newItem,
+    //     visibility: "private",
+    //   });
 
-  //     navigate(`/visualizer/${newId}`, {
-  //       state: {
-  //         initialImage: saved.sourceImage,
-  //         initialRendered: saved.renderedImage || null,
-  //         name,
-  //       },
-  //     });
+    //   if (!saved) {
+    //     console.error("Failed to create project");
+    //     return false;
+    //   }
 
-  //     return true;
-  //   } finally {
-  //     isCreatingProjectRef.current = false;
-  //   }
-  // };
+    //   setProjects((prev) => [saved, ...prev]);
+
+    //   navigate(`/visualizer/${newId}`, {
+    //     state: {
+    //       initialImage: saved.sourceImage,
+    //       initialRendered: saved.renderedImage || null,
+    //       name,
+    //     },
+    //   });
+
+    //   return true;
+    // } finally {
+    //   isCreatingProjectRef.current = false;
+    // }
+  };
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -112,7 +118,7 @@ export default function Home() {
               <p>Supports JPG, PNG, formats up to 10MB</p>
             </div>
 
-            {/* <Upload onComplete={handleUploadComplete} /> */}
+            <Upload onComplete={handleUploadComplete} />
           </div>
         </div>
       </section>
