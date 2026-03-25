@@ -69,7 +69,7 @@ export const createProject = async ({
   }
 
   //Step 3: Save data to Worker API
-  
+
   const resolvedRender = hostedRender?.url
     ? hostedRender?.url
     : item.renderedImage && isHostedUrl(item.renderedImage)
@@ -90,27 +90,34 @@ export const createProject = async ({
   };
 
   try {
-    const response = await puter.workers.exec(
-      `${PUTER_WORKER_URL}/api/projects/save`,
-      {
-        method: "POST",
-        body: JSON.stringify({
-          project: payload,
-          visibility,
-        }),
-      },
-    );
-
-    if (!response.ok) {
-      console.error("failed to save the project", await response.text());
-      return null;
-    }
-
-    const data = (await response.json()) as { project?: DesignItem | null };
-
-    return data?.project ?? null;
-  } catch (e) {
-    console.log("Failed to save project", e);
+    return payload;
+  } catch (error) {
+    console.log("Failed to save project", error);
     return null;
   }
+
+  // try {
+  //   const response = await puter.workers.exec(
+  //     `${PUTER_WORKER_URL}/api/projects/save`,
+  //     {
+  //       method: "POST",
+  //       body: JSON.stringify({
+  //         project: payload,
+  //         visibility,
+  //       }),
+  //     },
+  //   );
+
+  //   if (!response.ok) {
+  //     console.error("failed to save the project", await response.text());
+  //     return null;
+  //   }
+
+  //   const data = (await response.json()) as { project?: DesignItem | null };
+
+  //   return data?.project ?? null;
+  // } catch (e) {
+  //   console.log("Failed to save project", e);
+  //   return null;
+  // }
 };
