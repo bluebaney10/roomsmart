@@ -14,27 +14,32 @@ No test runner or linter is configured yet.
 
 ## Architecture
 
-This is a **React Router v7** full-stack app (SSR enabled) with Vite, TypeScript, and Tailwind CSS v4.
+This is a **React Router v7** full-stack app (SSR enabled) with Vite, TypeScript, and Tailwind CSS v4. The app is branded **"Roomify"** — it converts 2D floor plans into photorealistic 3D architectural renders.
 
 ### Routing
 
 - Routes are defined in `app/routes.ts` using `@react-router/dev/routes`
 - Route modules live in `app/routes/` — each exports `meta`, a default component, and optionally loaders/actions
 - Route types are auto-generated in `.react-router/types/` via `react-router typegen`
+- Current routes: `/` (home) and `/visualizer/:id`
 
 ### Layout & Styling
 
-- `app/root.tsx` — root layout, loads Inter font from Google Fonts
-- `app/app.css` — all component styles using Tailwind `@layer components` with nested CSS classes (e.g., `.navbar .inner .left`). This is the single stylesheet; components use class names defined here rather than inline Tailwind utilities
-- Design tokens are defined in `@theme` block in `app.css`: `--color-background`, `--color-primary`, `--color-surface`, `--font-serif` (Instrument Serif), `--font-sans` (Inter), `--shadow-neobrutalism`
+- `app/root.tsx` — root layout with Puter auth state management, passes auth context via `<Outlet context={...}>`
+- `app/app.css` — single stylesheet; component styles use Tailwind `@layer components` with nested CSS classes (e.g., `.navbar .inner .left`). Components use class names defined here rather than inline Tailwind utilities
+- Design tokens in `@theme` block: `--color-background`, `--color-foreground`, `--color-surface`, `--color-primary` (orange), `--color-secondary` (blue), `--color-accent` (purple), `--font-serif` (Instrument Serif), `--font-sans` (Inter), `--shadow-neobrutalism`
 
-### Components
+### Module Layout
 
-- `components/` — shared components (top-level, outside `app/`)
-- Imported via bare paths like `import Navbar from "components/Navbar"` (enabled by `vite-tsconfig-paths` with `~/*` → `./app/*` alias and `baseUrl: "."`)
+- `components/` — shared UI components (top-level, outside `app/`), includes `components/ui/` for primitives like Button
+- `lib/` — utilities and Puter SDK integrations (`puter.action.ts` for auth/projects, `puter.hosting.ts` for hosting, `constants.ts`, `utils.ts`)
+- `type.d.ts` — global type declarations (ambient, no imports needed): `AuthState`, `DesignItem`, `Material`, `UploadProps`, `VisualizerProps`, `ButtonProps`, etc.
 
-### Key details
+### Import Paths
 
-- The app is branded "Roomify" in the UI
-- Navbar has commented-out Puter auth integration (signIn/signOut via outlet context)
-- `lucide-react` icons and a `./ui/Button` component are referenced but not yet installed/created
+- `~/*` → `./app/*` (tsconfig paths alias)
+- `components/Foo` and `lib/foo` resolve via `baseUrl: "."` + `vite-tsconfig-paths`
+
+### Puter Integration
+
+The app uses `@heyputer/puter.js` as its backend — auth, file storage, and static hosting all go through the Puter SDK (no separate database or API server). Auth state is managed in `root.tsx` and passed to routes via outlet context. Environment variable `VITE_PUTER_WORKER_URL` configures the render worker endpoint.
